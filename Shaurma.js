@@ -13,7 +13,6 @@ function renderMenu() {
                 </div>
                 <div class="catalog-card-footer">
                     <span class="menu-card-price">${product.priceLabel}</span>
-                    ${product.canOrder ? "" : '<p class="menu-card-availability">Пока недоступно для заказа</p>'}
                 </div>
             </article>
         `;
@@ -23,15 +22,6 @@ function renderMenu() {
 }
 
 renderMenu();
-
-// Keep the shorter menu alongside the existing sidebar; tall menus can scroll fully.
-const mainMenuColumn = document.querySelector(".main");
-function updateMenuStickyOffset() {
-    mainMenuColumn.style.setProperty("--menu-sticky-top", `${Math.min(24, window.innerHeight - mainMenuColumn.offsetHeight - 24)}px`);
-}
-new ResizeObserver(updateMenuStickyOffset).observe(mainMenuColumn);
-window.addEventListener("resize", updateMenuStickyOffset);
-updateMenuStickyOffset();
 
 const openRegisterButton = document.getElementById("open-register");
 const registerModal = document.getElementById("register-modal");
@@ -168,11 +158,13 @@ window.addEventListener("scroll", function () {
     }
 }, true);
 
+const serviceCarousel = document.getElementById("services-carousel");
 const serviceItems = Array.from(document.querySelectorAll(".service-item"));
+const wideServicesViewport = window.matchMedia("(min-width: 1181px)");
 let serviceCarouselTimer;
 
 function startServiceCarousel() {
-    if (serviceCarouselTimer || serviceItems.length === 0) {
+    if (serviceCarouselTimer || serviceItems.length === 0 || serviceCarousel.dataset.layout !== "carousel") {
         return;
     }
 
@@ -267,4 +259,14 @@ document.addEventListener("click", function (event) {
     }
 });
 
-startServiceCarousel();
+function updateServiceLayout() {
+    pauseServiceCarousel();
+    window.clearTimeout(carouselResumeTimer);
+    serviceCarousel.dataset.layout = wideServicesViewport.matches ? "carousel" : "list";
+    if (!serviceCarousel.contains(document.activeElement) && !serviceCarousel.querySelector(".service-item:hover")) {
+        startServiceCarousel();
+    }
+}
+
+wideServicesViewport.addEventListener("change", updateServiceLayout);
+updateServiceLayout();

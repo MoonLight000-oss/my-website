@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Заказ шаурмы</title>
-    <link rel="stylesheet" href="order.css?v=20261030-1">
+    <link rel="stylesheet" href="order.css?v=20261201-1">
     <link rel="stylesheet" href="../menu-carousel.css?v=20261030-2">
 </head>
 <body id="top">
@@ -29,7 +29,7 @@
     </div>
 
     <!-- Замените ссылку на адрес своего бота. -->
-    <a class="bot-button" href="https://t.me/your_bot" target="_blank" rel="noopener">Бот заказа</a>
+    <a class="bot-button" href="../Shaurma.html#promotions">Все акции</a>
 </header>
 
 <main class="order-layout">
@@ -44,6 +44,14 @@
         <div class="cart-list" id="cart-list">
             <p class="empty-cart">Корзина пока пустая.</p>
         </div>
+
+        <div class="cart-offers" aria-labelledby="cart-offers-title">
+            <h3 id="cart-offers-title">Предложения к заказу</h3>
+            <p>Стандартная шаурма + вода — 249 ₽. Две стандартные — 399 ₽. Выгодное сочетание применяется автоматически.</p>
+            <label class="student-discount-option"><input id="student-discount" type="checkbox"> Я студент: скидка 10 ₽ на стандартную шаурму</label>
+            <p id="student-discount-note">С 15:00 до 17:00 по московскому времени. На одну порцию — одно ценовое предложение.</p>
+        </div>
+        <div class="cart-savings" id="cart-savings" hidden aria-live="polite"></div>
 
         <div class="cart-total">
             <span>Итого:</span>
@@ -180,9 +188,10 @@
     </div>
 </footer>
 
-<script src="../menu-data.js?v=20261029-4"></script>
+<script src="../menu-data.js?v=20261201-1"></script>
 <script src="../menu-carousel.js?v=20261029-6"></script>
 <script src="vendor/qrcodegen.js"></script>
-<script src="order.js?v=20261030-1"></script>
+<script src="../cart-pricing.js?v=20261201-1"></script>
+<script src="order.js?v=20261201-1"></script>
 </body>
 </html>

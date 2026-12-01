@@ -6,8 +6,9 @@
     <title>Шаурма ДГТУ и Точка</title>
     <link rel="stylesheet" href="Shaurma.css?v=20261029-6">
     <link rel="stylesheet" href="menu-carousel.css?v=20261030-2">
+    <link rel="stylesheet" href="home-layout.css?v=20261202-1">
 </head>
-<body id="top">
+<body id="top" class="home-page">
 
 <header class="header">
 
@@ -32,109 +33,13 @@
         <a href="#" id="open-register">Заказать</a>
     </div>
 
-    <!-- Замените ссылку на адрес своего бота. -->
-    <a class="bot-button" href="https://t.me/your_bot" target="_blank" rel="noopener">
-        Бот заказа
+    <a class="bot-button" href="Order/order.html">
+        Собрать заказ
     </a>
 
 </header>
 
 <div class="page-content">
-    <aside class="sidebar">
-        <div class="review-block">
-
-            <div class="review-photos">
-                <img src="img/Zemfira.png"
-                     alt="Фото"
-                     class="review-photo review-photo-left">
-                <img src="img/Meshi.png"
-                     alt="Фото"
-                     class="review-photo review-photo-center">
-                <img src="img/Tsoi.png"
-                     alt="Фото"
-                     class="review-photo review-photo-right">
-            </div>
-
-            <p class="review-text">
-                Даже им понравилось в «Шаурма ДГТУ и Точка»
-            </p>
-        </div>
-
-        <section class="services-section" aria-labelledby="services-title">
-            <h2 class="sidebar-section-title" id="services-title">Наши услуги</h2>
-
-            <p class="sidebar-note">В бизнес-проекте эти сервисы запланированы. Их запуск пока не подтверждён.</p>
-            <div class="services-carousel" id="services-carousel">
-                <button class="service-item" type="button" data-slot="0" data-title="Предзаказ к нужному времени" data-description="В бизнес-проекте предусмотрен заказ заранее через VK-бота: повар видит очередь предзаказов и готовит к нужному времени. Предзаказ позволяет получить еду без очереди. Покупка на месте без предзаказа также сохраняется." aria-label="Предзаказ к нужному времени">
-                    <span class="service-thumb"><img src="img/offers/preorder.svg" alt="" width="96" height="96"><span class="offer-label">Предзаказ</span></span>
-                </button>
-                <button class="service-item" type="button" data-slot="1" data-title="Заказ через VK-бота" data-description="Планируется выбор позиций и безналичная оплата в VK-боте с уведомлением о готовности и QR-кодом для получения. Адрес VK-бота в документе не указан." aria-label="Заказ через VK-бота">
-                    <span class="service-thumb"><img src="img/offers/bot.svg" alt="" width="96" height="96"><span class="offer-label">VK-бот</span></span>
-                </button>
-                <button class="service-item" type="button" data-slot="2" data-title="Статус заказа в реальном времени" data-description="Планируются статусы заказа в VK-боте: «Принят» → «Готовится» → «Готов». После завершения приготовления бот формирует QR-код для получения заказа." aria-label="Статус заказа в реальном времени">
-                    <span class="service-thumb"><img src="img/offers/status.svg" alt="" width="96" height="96"><span class="offer-label">Статус заказа</span></span>
-                </button>
-                <button class="service-item" type="button" data-slot="3" data-title="Получение заказа по QR-коду" data-description="Планируется выдача без очереди из индивидуального бокса, который открывается QR-кодом. В VK-боте код формируется после приготовления; для заказа на сайте в документе указано мгновенное получение QR-кода." aria-label="Получение заказа по QR-коду">
-                    <span class="service-thumb"><img src="img/offers/pickup.svg" alt="" width="96" height="96"><span class="offer-label">Выдача по QR</span></span>
-                </button>
-                <button class="service-item" type="button" data-slot="4" data-title="Покупка на месте" data-description="В бизнес-проекте сохраняется возможность покупки на точке без предзаказа. Указанное время ожидания — 5–15 минут." aria-label="Покупка на месте">
-                    <span class="service-thumb"><img src="img/offers/counter.svg" alt="" width="96" height="96"><span class="offer-label">На месте</span></span>
-                </button>
-            </div>
-
-        </section>
-
-        <section class="promotions-section" id="promotions" aria-labelledby="promotions-title">
-            <h2 class="sidebar-section-title" id="promotions-title">Главные акции</h2>
-
-            <p class="sidebar-note">Предложения из бизнес-проекта. Запуск и актуальность не подтверждены; планируемые акции и неуточнённые условия отмечены в описаниях. Нажмите на предложение, чтобы прочитать условия.</p>
-            <div class="promotion-flower" id="promotion-flower">
-                <button class="promo-petal promo-petal-1" type="button" data-title="Стандартная шаурма + вода" data-description="По бизнес-проекту: комбо «стандартная шаурма + вода» — 249 ₽ вместо 268 ₽. Срок действия не указан." aria-label="Стандартная шаурма + вода">
-                    <span class="promo-thumb"><img src="img/offers/combo.svg" alt="" width="96" height="96"><span class="offer-label">Комбо<br>249 ₽</span></span>
-                </button>
-                <button class="promo-petal promo-petal-2" type="button" data-title="Вдвоём" data-description="По бизнес-проекту: две стандартные шаурмы за 399 ₽. Срок действия не указан." aria-label="Вдвоём">
-                    <span class="promo-thumb"><img src="img/offers/duo.svg" alt="" width="96" height="96"><span class="offer-label">Вдвоём<br>399 ₽</span></span>
-                </button>
-                <button class="promo-petal promo-petal-3" type="button" data-title="Студенческая скидка" data-description="По бизнес-проекту: скидка 10 ₽ на стандартную шаурму в спокойные часы, с 15:00 до 17:00. Способ подтверждения статуса студента и срок действия не указаны." aria-label="Студенческая скидка">
-                    <span class="promo-thumb"><img src="img/offers/student.svg" alt="" width="96" height="96"><span class="offer-label">Студентам<br>−10 ₽</span></span>
-                </button>
-                <button class="promo-petal promo-petal-4" type="button" data-title="Собери пять" data-description="Планируется постоянная программа на точке: соберите пять наклеек и получите одну стандартную шаурму бесплатно после проверки карты сотрудником. За какую покупку дают наклейку, срок карты и совместимость с другими акциями не определены." aria-label="Собери пять">
-                    <span class="promo-thumb"><img src="img/offers/loyalty.svg" alt="" width="96" height="96"><span class="offer-label">Собери<br>пять</span></span>
-                </button>
-                <button class="promo-petal promo-petal-5" type="button" data-title="Лимитированное тематическое комбо" data-description="Планируются тематические наборы с игрушкой и напитком для студентов и сотрудников: 14 февраля, май и конец года, октябрь / Хэллоуин, декабрь / Новый год. Для Хэллоуина указаны новый цвет, соус и тыквенный напиток. Цена, скидка, тираж и состав требуют уточнения; точные даты запуска не заданы." aria-label="Лимитированное тематическое комбо">
-                    <span class="promo-thumb"><img src="img/offers/seasonal.svg" alt="" width="96" height="96"><span class="offer-label">Комбо<br>сезона</span></span>
-                </button>
-                <button class="promo-petal promo-petal-6" type="button" data-title="Крути и выигрывай" data-description="Планируется на точке в октябре: вращение колеса после покупки примерно от 300 ₽. Порог требует подтверждения. В записи названы «мини-плюшки», соус или картошка; значение «мини-плюшки» не уточнено. Вероятности, число вращений и призовой фонд не заданы." aria-label="Крути и выигрывай">
-                    <span class="promo-thumb"><img src="img/offers/wheel.svg" alt="" width="96" height="96"><span class="offer-label">Крути<br>колесо</span></span>
-                </button>
-                <button class="promo-petal promo-petal-7" type="button" data-title="Острый шаурма-челлендж" data-description="Планируется на точке: съешьте острую шаурму за две минуты — порция бесплатно, достижение на доске почёта. Апрель — предварительный месяц. Размер порции, порядок оплаты при неуспехе и число попыток не определены." aria-label="Острый шаурма-челлендж">
-                    <span class="promo-thumb"><img src="img/offers/spicy.svg" alt="" width="96" height="96"><span class="offer-label">Острый<br>вызов</span></span>
-                </button>
-                <button class="promo-petal promo-petal-8" type="button" data-title="Конкурс мемов про ДГТУ" data-description="Планируется в марте, весь конкурс длится три дня: приём мемов, отбор десяти финалистов, голосование и итоги. Приём и голосование планируются в VK. Приз — «аквапарк»; вид приза и число победителей неизвестны, критерии отбора ещё не утверждены." aria-label="Конкурс мемов про ДГТУ">
-                    <span class="promo-thumb"><img src="img/offers/memes.svg" alt="" width="96" height="96"><span class="offer-label">Мемы<br>ДГТУ</span></span>
-                </button>
-                <button class="promo-petal promo-petal-9" type="button" data-title="Придумай название" data-description="Планируется голосование по бюллетеням за пять вариантов названия, составленных командой. Сентябрь — предварительный месяц. Что именуется, где принимаются бюллетени и предусмотрен ли приз, не уточнено." aria-label="Придумай название">
-                    <span class="promo-thumb"><img src="img/offers/name.svg" alt="" width="96" height="96"><span class="offer-label">Выбор<br>названия</span></span>
-                </button>
-                <button class="promo-petal promo-petal-10" type="button" data-title="Выбираем вместе и новинки сезона" data-description="Планируется голосование в VK за три сезонных варианта с выбором позиции для проработки. В документе читаются пицца и паста, третья позиция неясна; включение в меню не утверждено. Для новинки указана скидка без размера и условий. Февраль, май, август и ноябрь — предварительный график." aria-label="Выбираем вместе и новинки сезона">
-                    <span class="promo-thumb"><img src="img/offers/new.svg" alt="" width="96" height="96"><span class="offer-label">Новинки<br>сезона</span></span>
-                </button>
-                <button class="promo-petal promo-petal-11" type="button" data-title="Понедельник не приговор" data-description="Планируется раз в месяц, ориентировочно в первый понедельник, с анонсом в VK вечером в воскресенье. В записи упомянута фиолетовая куртка либо другой предмет того же цвета, но точный критерий неоднозначен. Размер скидки, позиции и число заказов требуют уточнения." aria-label="Понедельник не приговор">
-                    <span class="promo-thumb"><img src="img/offers/monday.svg" alt="" width="96" height="96"><span class="offer-label">Акция<br>в пн</span></span>
-                </button>
-                <button class="promo-center" type="button" data-title="Розыгрыш по чекам" data-description="Планируется ежемесячный розыгрыш: 1 000 чеков, один победитель, приз — Яндекс Музыка. Неясно, 1 000 чеков — порог или ориентир. Регистрация через бот, способ выбора победителя и срок подписки не определены." aria-label="Розыгрыш по чекам">
-                    <span class="promo-thumb"><img src="img/offers/raffle.svg" alt="" width="96" height="96"><span class="offer-label">Розыгрыш<br>по чекам</span></span>
-                </button>
-            </div>
-            <details class="promotion-details" id="promotion-details" hidden>
-                <summary>Все акции списком</summary>
-                <div class="promotion-list" id="promotion-list"></div>
-            </details>
-            <p class="sidebar-note">В документе также предусмотрены скидка на воду при заказе основного блюда и специальная цена на сезонные напитки — тыквенный кофе и мохито. Размер скидки, специальные цены и сроки не указаны.</p>
-
-        </section>
-    </aside>
-
     <main class="main">
     <section class="menu-section" id="menu" aria-label="Меню">
         <div class="menu-heading">
@@ -157,6 +62,104 @@
         <p class="menu-footnote">Внешний вид блюд может немного отличаться от изображений в меню.</p>
     </section>
 </main>
+
+    <aside class="sidebar" aria-label="Иллюстрации, акции и услуги">
+    <section class="review-block" aria-label="Шуточные иллюстрации">
+
+            <div class="review-photos">
+                <img src="img/Zemfira.png"
+                     alt=""
+                     class="review-photo review-photo-left">
+                <img src="img/Meshi.png"
+                     alt=""
+                     class="review-photo review-photo-center">
+                <img src="img/Tsoi.png"
+                     alt=""
+                     class="review-photo review-photo-right">
+            </div>
+
+            <div class="review-copy">
+                <p class="section-eyebrow">Немного настроения</p>
+                <p class="review-text">Шуточные иллюстрации с персонажами — часть оформления сайта.</p>
+            </div>
+        </section>
+
+        <section class="promotions-section" id="promotions" aria-labelledby="promotions-title">
+            <h2 class="sidebar-section-title" id="promotions-title">Главные акции</h2>
+
+            <p class="sidebar-note">Комбо и студенческая скидка — в корзине. Сезонные акции и события — по календарю на точке. Нажмите на предложение, чтобы прочитать условия.</p>
+            <div class="promotion-flower" id="promotion-flower">
+                <button class="promo-petal promo-petal-1" type="button" data-title="Стандартная шаурма + вода" data-description="Стандартная шаурма и питьевая вода 0,5 л вместе за 249 ₽ вместо 268 ₽ по отдельности. Добавьте обе позиции в корзину — цена комбо применяется автоматически. На одну стандартную порцию действует одно ценовое предложение." aria-label="Стандартная шаурма + вода">
+                    <span class="promo-thumb"><img src="img/offers/combo.svg" alt="" width="96" height="96"><span class="offer-label">Комбо<br>249 ₽</span><span class="promo-number" aria-hidden="true">01</span></span>
+                </button>
+                <button class="promo-petal promo-petal-2" type="button" data-title="Вдвоём" data-description="Две стандартные шаурмы за 399 ₽. Добавьте две порции в корзину — предложение применяется автоматически. Каждая порция участвует только в одном ценовом предложении." aria-label="Вдвоём">
+                    <span class="promo-thumb"><img src="img/offers/duo.svg" alt="" width="96" height="96"><span class="offer-label">Вдвоём<br>399 ₽</span><span class="promo-number" aria-hidden="true">02</span></span>
+                </button>
+                <button class="promo-petal promo-petal-3" type="button" data-title="Студенческая скидка" data-description="Скидка 10 ₽ на стандартную шаурму для студентов с 15:00 до 17:00 по московскому времени. Отметьте студенческую скидку в корзине. Скидка не складывается с комбо и другими ценовыми предложениями на ту же порцию." aria-label="Студенческая скидка">
+                    <span class="promo-thumb"><img src="img/offers/student.svg" alt="" width="96" height="96"><span class="offer-label">Студентам<br>−10 ₽</span><span class="promo-number" aria-hidden="true">03</span></span>
+                </button>
+                <button class="promo-petal promo-petal-4" type="button" data-title="Собери пять" data-description="За каждый оплаченный чек с шаурмой кассир выдаёт одну наклейку. Обменяйте пять наклеек на бесплатную стандартную шаурму: кассир погасит заполненную карту. За бесплатную выдачу наклейки не начисляются. Карта действует в первый год работы; наклейки учитываются отдельно от ценовых скидок." aria-label="Собери пять">
+                    <span class="promo-thumb"><img src="img/offers/loyalty.svg" alt="" width="96" height="96"><span class="offer-label">Собери<br>пять</span><span class="promo-number" aria-hidden="true">04</span></span>
+                </button>
+                <button class="promo-petal promo-petal-5" type="button" data-title="Лимитированное тематическое комбо" data-description="Стандартная шаурма, напиток и игрушка за 289 ₽. К 14 февраля, в мае к концу учебного года, в октябре к Хэллоуину и в декабре к Новому году — до 25 наборов за акцию. В октябре: тыквенный напиток, сезонное оформление лаваша и соус. Наличие набора проверяйте на точке; онлайн-заказ набора пока недоступен." aria-label="Лимитированное тематическое комбо">
+                    <span class="promo-thumb"><img src="img/offers/seasonal.svg" alt="" width="96" height="96"><span class="offer-label">Комбо<br>289 ₽</span><span class="promo-number" aria-hidden="true">05</span></span>
+                </button>
+                <button class="promo-petal promo-petal-6" type="button" data-title="Крути и выигрывай" data-description="В октябре первокурсник с чеком от 300 ₽ может один раз вращать колесо на точке. Призы: соус, картошка или небольшая выпечка. Акция заканчивается после 50 вращений; состав призов объявляется перед началом." aria-label="Крути и выигрывай">
+                    <span class="promo-thumb"><img src="img/offers/wheel.svg" alt="" width="96" height="96"><span class="offer-label">Крути<br>колесо</span><span class="promo-number" aria-hidden="true">06</span></span>
+                </button>
+                <button class="promo-petal promo-petal-7" type="button" data-title="Острая дегустация" data-description="В апреле попробуйте острую шаурму бесплатно и в своём темпе. Сотрудник заранее расскажет о составе и уровне остроты. Доступно до 20 бесплатных порций; желающих отмечают на доске почёта. Участие — на точке." aria-label="Острая дегустация">
+                    <span class="promo-thumb"><img src="img/offers/spicy.svg" alt="" width="96" height="96"><span class="offer-label">Острая<br>дегустация</span><span class="promo-number" aria-hidden="true">07</span></span>
+                </button>
+                <button class="promo-petal promo-petal-8" type="button" data-title="Конкурс мемов про ДГТУ" data-description="Мартовский конкурс длится три дня. Первый день — приём мемов в VK, второй — отбор до десяти финалистов по оригинальности и связи с университетской жизнью, третий — голосование и итоги. Один победитель получает билет в аквапарк. Даты и начало приёма работ — в анонсе конкурса." aria-label="Конкурс мемов про ДГТУ">
+                    <span class="promo-thumb"><img src="img/offers/memes.svg" alt="" width="96" height="96"><span class="offer-label">Мемы<br>ДГТУ</span><span class="promo-number" aria-hidden="true">08</span></span>
+                </button>
+                <button class="promo-petal promo-petal-9" type="button" data-title="Придумай название" data-description="В сентябре выбираем название осеннего тематического комбо из пяти вариантов. Голосование на точке длится неделю: отметьте один вариант в бюллетене. Побеждает название с наибольшим числом голосов; результат публикуется в VK. Отдельных призов нет." aria-label="Придумай название">
+                    <span class="promo-thumb"><img src="img/offers/name.svg" alt="" width="96" height="96"><span class="offer-label">Выбор<br>названия</span><span class="promo-number" aria-hidden="true">09</span></span>
+                </button>
+                <button class="promo-petal promo-petal-10" type="button" data-title="Выбираем вместе и новинки сезона" data-description="В феврале, мае, августе и ноябре выбираем идеи новинок в VK. В опросе три варианта, включая идеи пиццы, пасты и сэндвича. Голосование помогает выбрать блюдо для проработки и не означает его появления в меню. Участие в опросах — по анонсам; скидка на новинку объявляется вместе с утверждённым предложением." aria-label="Выбираем вместе и новинки сезона">
+                    <span class="promo-thumb"><img src="img/offers/new.svg" alt="" width="96" height="96"><span class="offer-label">Новинки<br>сезона</span><span class="promo-number" aria-hidden="true">10</span></span>
+                </button>
+                <button class="promo-petal promo-petal-11" type="button" data-title="Понедельник не приговор" data-description="В первый рабочий понедельник месяца покупатель с фиолетовой деталью одежды получает скидку 15 ₽ на стандартную шаурму. Первые 25 подходящих покупок, оформление на точке. Скидка не складывается со студенческой скидкой и предложениями с фиксированной ценой. Анонс — в VK вечером в воскресенье." aria-label="Понедельник не приговор">
+                    <span class="promo-thumb"><img src="img/offers/monday.svg" alt="" width="96" height="96"><span class="offer-label">Понедельник<br>−15 ₽</span><span class="promo-number" aria-hidden="true">11</span></span>
+                </button>
+                <button class="promo-center" type="button" data-title="Розыгрыш по чекам" data-description="Ежемесячный розыгрыш месячной подарочной подписки Яндекс Плюс с Музыкой. Принимаются до 1 000 уникальных оплаченных чеков через VK-бот: возвраты и повторные регистрации исключены. Один победитель выбирается случайно, даже если участников меньше 1 000. Итоги — в VK. Приём чеков на сайте недоступен." aria-label="Розыгрыш по чекам">
+                    <span class="promo-thumb"><img src="img/offers/raffle.svg" alt="" width="96" height="96"><span class="offer-label">Розыгрыш<br>по чекам</span></span>
+                </button>
+            </div>
+            <details class="promotion-details" id="promotion-details" hidden>
+                <summary>Все акции списком</summary>
+                <div class="promotion-list" id="promotion-list"></div>
+                <p class="sidebar-note">Сезонные напитки: мохито летом и тыквенный кофе осенью — 109 ₽. Онлайн-участие в конкурсах, приём чеков через VK-бот и обмен карт лояльности на сайте недоступны.</p>
+            </details>
+
+        </section>
+
+        <section class="services-section" aria-labelledby="services-title">
+            <h2 class="sidebar-section-title" id="services-title">Наши услуги</h2>
+
+            <p class="sidebar-note">Выбирайте блюда и напитки, собирайте заказ и проверяйте выгодные сочетания в корзине.</p>
+            <div class="services-carousel" id="services-carousel" data-layout="responsive">
+                <button class="service-item" type="button" data-slot="0" data-title="Меню по категориям" data-description="Выберите шаурму, закуски или напитки с помощью категорий. Полные описания и размер порции, если он указан, открываются в карточке товара." aria-label="Меню по категориям">
+                    <span class="service-thumb"><img src="img/offers/preorder.svg" alt="" width="96" height="96"><span class="offer-label">Меню по категориям</span></span>
+                </button>
+                <button class="service-item" type="button" data-slot="1" data-title="Напитки к обеду" data-description="Добавьте воду, колу, сок, чай или кофе к основному блюду. В меню также сохранены сезонные напитки: тыквенный кофе и мохито." aria-label="Напитки к обеду">
+                    <span class="service-thumb"><img src="img/offers/bot.svg" alt="" width="96" height="96"><span class="offer-label">Напитки к обеду</span></span>
+                </button>
+                <button class="service-item" type="button" data-slot="2" data-title="Сбор заказа" data-description="Соберите заказ на странице меню: добавляйте позиции в корзину, меняйте количество и проверяйте итог перед оформлением." aria-label="Сбор заказа">
+                    <span class="service-thumb"><img src="img/offers/status.svg" alt="" width="96" height="96"><span class="offer-label">Сбор заказа</span></span>
+                </button>
+                <button class="service-item" type="button" data-slot="3" data-title="Акции в корзине" data-description="Стандартная шаурма с водой и две стандартные шаурмы участвуют в предложениях с фиксированной ценой. Корзина подбирает выгодное сочетание без сложения скидок на одну порцию." aria-label="Акции в корзине">
+                    <span class="service-thumb"><img src="img/offers/combo.svg" alt="" width="96" height="96"><span class="offer-label">Акции в корзине</span></span>
+                </button>
+                <button class="service-item" type="button" data-slot="4" data-title="Покупка на месте" data-description="Можно выбрать еду на точке без предварительного заказа. Условия программы с наклейками, дегустации и сезонных мероприятий уточняйте у кассира." aria-label="Покупка на месте">
+                    <span class="service-thumb"><img src="img/offers/counter.svg" alt="" width="96" height="96"><span class="offer-label">Покупка на месте</span></span>
+                </button>
+            </div>
+
+        </section>
+    </aside>
+
+
 </div>
 
 <article class="item-popover" id="item-popover" aria-live="polite" aria-hidden="true">
@@ -229,8 +232,8 @@
     </div>
 </footer>
 
-<script src="menu-data.js?v=20261029-4"></script>
+<script src="menu-data.js?v=20261201-1"></script>
 <script src="menu-carousel.js?v=20261029-6"></script>
-<script src="Shaurma.js?v=20261029-6"></script>
+<script src="Shaurma.js?v=20261202-services-1"></script>
 </body>
 </html>

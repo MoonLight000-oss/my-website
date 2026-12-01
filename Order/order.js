@@ -5,6 +5,9 @@ const cartList = document.getElementById("cart-list");
 const cartTotal = document.getElementById("cart-total");
 const checkoutButton = document.getElementById("checkout-button");
 const checkoutFeedback = document.getElementById("checkout-feedback");
+const studentDiscountInput = document.getElementById("student-discount");
+const studentDiscountNote = document.getElementById("student-discount-note");
+const cartSavings = document.getElementById("cart-savings");
 const paymentModal = document.getElementById("payment-modal");
 const paymentCloseButton = document.getElementById("payment-close");
 const paymentForm = document.getElementById("payment-form");
@@ -51,6 +54,8 @@ let orderStatusTimer;
 let currentOrder;
 let pickupQrDataUrl;
 let pickupQrOrderId;
+let paymentQuote;
+let lastStudentWindow;
 
 function formatPrice(price) {
     return `${price} ₽`;
@@ -118,13 +123,29 @@ function getCartItems() {
 }
 
 function getTotalPrice() {
-    return getCartItems().reduce(function (total, item) {
-        return total + item.product.price * item.quantity;
-    }, 0);
+    return getCartQuote().total;
+}
+
+function getCartQuote() {
+    return window.cartPricing.quote(getCartItems(), { student: studentDiscountInput.checked }, new Date());
 }
 
 function renderCart() {
     const cartItems = getCartItems();
+    const quote = getCartQuote();
+    const studentTime = window.cartPricing.isStudentTime(new Date());
+    lastStudentWindow = studentTime;
+    studentDiscountNote.textContent = studentTime
+        ? "Сейчас действует студенческая скидка. Отметьте её выше. На одну порцию — одно ценовое предложение."
+        : "Студенческая скидка действует с 15:00 до 17:00 по московскому времени. В остальное время отметка не меняет цену.";
+    cartSavings.hidden = quote.discount === 0;
+    cartSavings.innerHTML = quote.discount ? `
+        <p>Без акций: ${formatPrice(quote.subtotal)}</p>
+        ${quote.applied.map(function (offer) {
+            return `<p>${offer.name} × ${offer.quantity}: −${formatPrice(offer.discount)}</p>`;
+        }).join("")}
+        <strong>Экономия: ${formatPrice(quote.discount)}</strong>
+    ` : "";
 
     if (cartItems.length === 0) {
         cartList.innerHTML = '<p class="empty-cart">Корзина пока пустая.</p>';
@@ -151,8 +172,15 @@ function renderCart() {
         `;
     }).join("");
 
-    cartTotal.textContent = formatPrice(getTotalPrice());
+    cartTotal.textContent = formatPrice(quote.total);
 }
+
+studentDiscountInput.addEventListener("change", renderCart);
+// Recheck the Moscow time window without changing the catalog or an existing order.
+window.setInterval(function () {
+    if (window.cartPricing.isStudentTime(new Date()) !== lastStudentWindow) renderCart();
+}, 60000);
+window.addEventListener("focus", renderCart);
 
 productGrid.addEventListener("click", function (event) {
     const button = event.target.closest(".add-button");
@@ -195,7 +223,9 @@ function openPaymentModal() {
 
     checkoutFeedback.textContent = "";
     paymentError.textContent = "";
-    paymentTotal.textContent = formatPrice(getTotalPrice());
+    paymentQuote = getCartQuote();
+    paymentTotal.textContent = formatPrice(paymentQuote.total);
+    renderCart();
     paymentModal.classList.add("open");
     paymentModal.setAttribute("aria-hidden", "false");
     setCardFieldsVisibility();
@@ -230,13 +260,16 @@ function randomHex(byteCount) {
     }).join("");
 }
 
-function createDemoOrder() {
+function createDemoOrder(quote) {
     return {
         id: randomHex(16),
         pickupToken: randomHex(32),
         status: "accepted",
         createdAt: Date.now(),
-        total: getTotalPrice(),
+        total: quote.total,
+        subtotal: quote.subtotal,
+        discount: quote.discount,
+        offers: quote.applied.map(function (offer) { return Object.assign({}, offer); }),
         items: getCartItems().map(function (item) {
             return { id: item.product.id, name: item.product.name, price: item.product.price, quantity: item.quantity };
         })
@@ -356,9 +389,18 @@ function showPaidOrder() {
         return;
     }
 
+    const quote = getCartQuote();
+    if (!paymentQuote || quote.total !== paymentQuote.total || JSON.stringify(quote.applied) !== JSON.stringify(paymentQuote.applied)) {
+        paymentQuote = quote;
+        paymentTotal.textContent = formatPrice(quote.total);
+        renderCart();
+        paymentError.textContent = "Условия скидки или состав заказа изменились. Проверьте обновлённую сумму и подтвердите ещё раз.";
+        return;
+    }
+
     let nextOrder;
     try {
-        nextOrder = createDemoOrder();
+        nextOrder = createDemoOrder(quote);
     } catch (error) {
         paymentError.textContent = "Не удалось создать демозаказ: безопасная генерация идентификатора недоступна. Корзина сохранена.";
         return;

@@ -1,0 +1,386 @@
+/* Home composition only; shared catalog and checkout styles stay in their own files. */
+.home-page .page-content {
+    display: grid;
+    max-width: 1840px;
+    padding: 24px clamp(20px, 2.4vw, 48px) 32px;
+    grid-template-columns: minmax(220px, 23%) minmax(0, 1fr);
+    grid-template-areas: "sidebar menu";
+    align-items: start;
+    gap: 24px;
+}
+
+.home-page .main {
+    grid-area: menu;
+    position: static;
+    padding: 0;
+}
+
+.home-page .sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.home-page .menu-section {
+    padding: 22px;
+    background: rgba(255, 253, 247, 0.98);
+}
+
+.home-page .menu-heading {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+}
+
+.home-page .menu-section h2 {
+    margin: 5px 0 8px;
+    font-size: clamp(28px, 2.8vw, 42px);
+    line-height: 1.15;
+}
+
+.home-page .menu-heading > p:last-child {
+    font-size: 15px;
+}
+
+.home-page .catalog-track {
+    --catalog-row-height: 174px;
+}
+
+.home-page .catalog-track > [data-product-id] {
+    grid-template-columns: clamp(88px, 7vw, 112px) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 10px;
+}
+
+.home-page .catalog-carousel .menu-card-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+}
+
+.home-page .catalog-carousel .menu-card-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-page .catalog-carousel .menu-card-info {
+    gap: 4px;
+}
+
+.home-page .catalog-carousel .menu-card-info h4 {
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.home-page .catalog-card-category {
+    font-size: 11px;
+}
+
+.home-page .catalog-carousel .catalog-card-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.home-page .catalog-carousel .catalog-details,
+.home-page .catalog-carousel .catalog-details p {
+    font-size: 12px;
+}
+
+.home-page .catalog-carousel .menu-card-price {
+    padding: 6px 10px;
+    font-size: 18px;
+}
+
+.home-page .menu-finish {
+    gap: 12px;
+    margin-top: 16px;
+    padding: 14px;
+}
+
+.home-page .menu-finish > img {
+    width: 44px;
+    height: 44px;
+}
+
+.home-page .menu-finish h3 {
+    font-size: 19px;
+}
+
+.home-page .menu-finish p {
+    font-size: 13px;
+}
+
+.home-page .menu-footnote {
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+.home-page .services-section,
+.home-page .promotions-section {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    border-radius: 18px;
+}
+
+.home-page .services-section { order: 1; }
+.home-page .promotions-section { order: 2; }
+
+.home-page .sidebar-section-title {
+    margin-bottom: 10px;
+    font-size: 24px;
+    text-align: left;
+}
+
+.home-page .sidebar-note {
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.home-page .services-carousel {
+    height: auto;
+    min-height: 300px;
+    aspect-ratio: 1.05;
+    margin-top: 20px;
+}
+
+.home-page .services-carousel > .service-item {
+    width: clamp(72px, 29%, 106px);
+    min-height: 88px;
+    padding: 4px;
+}
+
+.home-page .service-item .service-thumb {
+    gap: 4px;
+    background: none;
+}
+
+.home-page .service-item .service-thumb img {
+    width: clamp(28px, 2.4vw, 36px);
+    height: clamp(28px, 2.4vw, 36px);
+    flex-shrink: 0;
+}
+
+.home-page .service-item .offer-label {
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+/* Use the original five rotating slots on a wide desktop. */
+.home-page .service-item[data-slot="1"] { top: 35%; left: 80%; }
+.home-page .service-item[data-slot="2"] { top: 70%; left: 69%; }
+.home-page .service-item[data-slot="3"] { top: 70%; left: 31%; }
+.home-page .service-item[data-slot="4"] { top: 35%; left: 20%; }
+
+.home-page .promotion-flower {
+    width: min(100%, 280px);
+    margin: 12px auto 14px;
+}
+
+.home-page .promotion-flower .promo-petal {
+    width: 16%;
+    height: 32%;
+    transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-103.125%);
+}
+
+.home-page .promotion-flower .promo-petal .promo-thumb {
+    width: 80%;
+    height: auto;
+    gap: 2px;
+}
+
+.home-page .promotion-flower .promo-petal .promo-thumb img {
+    width: 22px;
+    height: 22px;
+}
+
+.home-page .promotion-flower .promo-petal .offer-label,
+.home-page .promo-number {
+    display: none;
+}
+
+.home-page .promotion-flower .promo-number {
+    display: block;
+    font: bold 10px/12px var(--font-ui);
+}
+
+.home-page .promotion-flower .promo-center {
+    width: 40%;
+    border-width: 3px;
+}
+
+.home-page .promo-center .offer-label {
+    font-size: 10px;
+}
+
+.home-page .promo-center .promo-thumb img {
+    width: 32%;
+    height: 32%;
+}
+
+.home-page .promotion-details {
+    margin: 0;
+}
+
+.home-page .promotion-details summary {
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.home-page .promotion-details .sidebar-note {
+    margin: 12px 0 0;
+}
+
+.home-page .review-block {
+    order: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 12px;
+    border: 1px solid rgba(122, 50, 19, 0.16);
+    border-radius: 18px;
+    background: var(--paper);
+    text-align: center;
+}
+
+.home-page .review-photos {
+    flex: 0 0 auto;
+    width: min(280px, calc(100% - 24px));
+    height: auto;
+    aspect-ratio: 22 / 19;
+    margin: 4px auto;
+}
+
+.home-page .review-photo {
+    width: 69%;
+    height: auto;
+    border-width: 3px;
+}
+
+.home-page .review-photo-left { left: 0; top: 16px; }
+.home-page .review-photo-center { left: 15.5%; top: 0; }
+.home-page .review-photo-right { left: 31%; top: 16px; }
+
+.home-page .review-text {
+    max-width: 320px;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+    .home-page .services-carousel {
+        display: grid;
+        gap: 5px;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: auto;
+        margin-top: 0;
+    }
+
+    .home-page .services-carousel > .service-item {
+        position: static;
+        width: 100%;
+        min-height: 42px;
+        aspect-ratio: auto;
+        padding: 5px 8px;
+        border-width: 1px;
+        border-radius: 10px;
+        box-shadow: none;
+        transform: none;
+        filter: none;
+        opacity: 1;
+        transition: background-color 0.2s ease;
+    }
+
+    .home-page .service-item .service-thumb {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 9px;
+        background: none;
+        text-align: left;
+    }
+
+    .home-page .service-item .service-thumb img {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .home-page .service-item .offer-label {
+        max-width: none;
+        font-size: 13px;
+    }
+
+    .home-page .service-item:hover,
+    .home-page .service-item:focus-visible {
+        background: #ffedc6;
+    }
+}
+
+@media (max-width: 900px) {
+    .home-page .site-title h1 {
+        white-space: normal;
+        font-size: 26px;
+    }
+
+    .home-page .page-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "menu" "promotions" "services" "decoration";
+        grid-template-rows: none;
+        padding: 20px 20px 28px;
+        gap: 20px;
+    }
+
+    .home-page .sidebar { display: contents; }
+    .home-page .review-block { grid-area: decoration; }
+    .home-page .services-section { grid-area: services; }
+    .home-page .promotions-section { grid-area: promotions; }
+
+    .home-page .services-carousel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .home-page .site-title h1 { font-size: 22px; }
+
+    .home-page .page-content {
+        padding: 16px 12px 24px;
+        gap: 16px;
+    }
+
+    .home-page .menu-section { padding: 18px 12px; }
+    .home-page .catalog-track { --catalog-row-height: 170px; }
+    .home-page .services-carousel { grid-template-columns: minmax(0, 1fr); }
+
+    .home-page .review-block {
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 20px;
+        text-align: center;
+    }
+
+    .home-page .review-photos {
+        flex-basis: auto;
+        margin: 0 auto;
+    }
+}
